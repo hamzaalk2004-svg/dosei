@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import Link from "next/link";
 
 // Mêmes coordonnées que public/logo.svg (viewBox 200x200)
 const PARTS: [number, number][][] = [
@@ -29,7 +30,8 @@ function toShape(pts: [number, number][]) {
 
 export default function MiniLogo() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-
+  const hoverRef = useRef(false);
+  
   useEffect(() => {
     const canvas = canvasRef.current!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -86,8 +88,7 @@ export default function MiniLogo() {
     const frame = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      if (!reduce) logo.rotation.y += dt * 0.9;
-      renderer.render(scene, camera);
+      if (!reduce) logo.rotation.y += dt * (hoverRef.current ? 3.2 : 0.9);      renderer.render(scene, camera);
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -103,11 +104,14 @@ export default function MiniLogo() {
   }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed left-3 top-[calc(env(safe-area-inset-top,0px)+8px)] z-50"
+    <Link
+      href="/shop"
+      aria-label="DOSEI – retour à l'accueil"
+      onPointerEnter={() => (hoverRef.current = true)}
+      onPointerLeave={() => (hoverRef.current = false)}
+      className="fixed left-3 top-[calc(env(safe-area-inset-top,0px)+8px)] z-50 block cursor-pointer transition-transform duration-200 hover:scale-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
-      <canvas ref={canvasRef} className="block h-10 w-10 md:h-12 md:w-12" />
-    </div>
+      <canvas ref={canvasRef} aria-hidden="true" className="block h-11 w-11 md:h-12 md:w-12" />
+    </Link>
   );
 }
