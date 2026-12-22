@@ -9,6 +9,11 @@ import { clean, getProduct, getProducts, money, paragraphs } from "@/lib/woo";
 import CartButton from "@/components/CartButton";
 
 type Props = { params: Promise<{ slug: string }> };
+// Fabrique toutes les pages produit au déploiement, avec la même liste que la boutique
+export async function generateStaticParams() {
+  const all = await getProducts(100);
+  return all.map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -23,8 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
-  const [p, all] = await Promise.all([getProduct(slug), getProducts(12)]);
-  if (!p) notFound();
+  const [p, all] = await Promise.all([getProduct(slug), getProducts(100)]);
+    if (!p) notFound();
 
   const related = all.filter((x) => x.id !== p.id).slice(0, 4);
   const images = p.images.slice(0, 12);

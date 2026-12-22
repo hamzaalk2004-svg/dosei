@@ -63,13 +63,9 @@ export async function getProducts(perPage = 24): Promise<Product[]> {
   return SNAPSHOT.slice(0, perPage);
 }
 
+// Un produit = on le cherche dans la liste complète (une seule requête pour tout le site)
 export async function getProduct(slug: string): Promise<Product | null> {
   const wanted = safeDecode(slug);
-
-  const direct = await get(`${API}?slug=${encodeURIComponent(wanted)}`);
-  if (direct?.[0]) return direct[0];
-
-  // Secours : on le cherche dans la liste complète (en direct, puis dans la copie)
   const list = await getProducts(100);
   return list.find((p) => safeDecode(p.slug) === wanted) ?? null;
 }
