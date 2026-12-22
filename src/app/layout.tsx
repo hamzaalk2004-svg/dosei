@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import CartDrawer from "@/components/CartDrawer";
 import { CartProvider } from "@/lib/cart";
+import { SoundProvider } from "@/lib/sound";
 import "./globals.css";
 
 // Police principale du site. Montserrat en attendant le fichier Anthemia.
@@ -21,8 +22,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr">
       <body className={`${anthemia.variable} antialiased`}>
         <CartProvider>
-          {children}
-          <CartDrawer />
+          <SoundProvider>
+            {children}
+            <CartDrawer />
+          </SoundProvider>
         </CartProvider>
       </body>
     </html>

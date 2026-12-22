@@ -1,14 +1,23 @@
-import MiniLogo from "@/components/MiniLogo";
+import Link from "next/link";
 import { Suspense } from "react";
 import ProductGrid from "@/components/ProductGrid";
+import SiteChrome from "@/components/SiteChrome";
+import { CAPSULES } from "@/lib/capsules";
 import { getProducts } from "@/lib/woo";
 
 export default async function Shop() {
-  const products = await getProducts();
+  const products = await getProducts(100);
+
+  const capsules = Object.entries(CAPSULES)
+    .map(([slug, c]) => {
+      const inCapsule = products.filter((p) => p.categories.some((x) => x.slug === slug));
+      return { slug, ...c, count: inCapsule.length, image: inCapsule[0]?.images[0]?.src };
+    })
+    .filter((c) => c.count > 0);
 
   return (
     <main className="bg-[#0a0a0a] text-white">
-      <MiniLogo />
+      <SiteChrome />
 
       {/* ===== SLOGAN ===== */}
       <section className="flex min-h-svh flex-col justify-between px-[6vw] pb-8 pt-24 [--u:min(1vw,0.66svh)]">
@@ -56,20 +65,63 @@ export default async function Shop() {
         </div>
       </div>
 
-      {/* ===== PRODUITS ===== */}
-<section id="products" className="px-[6vw] pb-32 pt-[10vh]">
-  <h2 className="font-slogan text-silver mb-8 w-fit text-[clamp(2rem,7vw,4.5rem)] font-black uppercase leading-none">
-    Shop
-  </h2>
+      {/* ===== CAPSULES ===== */}
+      {capsules.length > 0 && (
+        <section className="px-[6vw] pt-[10vh]">
+          <h2 className="font-slogan text-silver mb-8 w-fit text-[clamp(2rem,7vw,4.5rem)] font-black uppercase leading-none">
+            Capsules
+          </h2>
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+            {capsules.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/capsule/${c.slug}`}
+                className="group relative block aspect-[4/5] overflow-hidden border border-neutral-800 bg-neutral-900"
+              >
+                {c.image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={c.image}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover opacity-60 grayscale transition duration-500 group-hover:scale-105 group-hover:opacity-90 group-hover:grayscale-0"
+                  />
+                )}
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(to top, #000, rgba(0,0,0,0.2) 50%, transparent)",
+                  }}
+                />
+                <div className="absolute inset-x-0 bottom-0 p-4">
+                  <p className="font-slogan text-silver w-fit text-3xl font-black uppercase leading-none">
+                    {c.title}
+                  </p>
+                  <p className="font-slogan mt-2 text-xs uppercase tracking-[0.2em] text-neutral-400">
+                    {c.count} pieces
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
-  {products.length === 0 ? (
-    <p className="text-neutral-500">Les produits ne se chargent pas pour le moment.</p>
-  ) : (
-    <Suspense fallback={null}>
-      <ProductGrid products={products} />
-    </Suspense>
-  )}
-</section>
+      {/* ===== PRODUITS ===== */}
+      <section id="products" className="px-[6vw] pb-32 pt-[10vh]">
+        <h2 className="font-slogan text-silver mb-8 w-fit text-[clamp(2rem,7vw,4.5rem)] font-black uppercase leading-none">
+          Shop
+        </h2>
+
+        {products.length === 0 ? (
+          <p className="text-neutral-500">Les produits ne se chargent pas pour le moment.</p>
+        ) : (
+          <Suspense fallback={null}>
+            <ProductGrid products={products} />
+          </Suspense>
+        )}
+      </section>
     </main>
   );
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
+import { useSound } from "@/lib/sound";
 
 // Mêmes coordonnées que public/logo.svg (viewBox 200x200)
 const PARTS: [number, number][][] = [
@@ -28,38 +29,9 @@ function toShape(pts: [number, number][]) {
   return s;
 }
 
-// Impact grave de secours si le MP3 n'existe pas encore
-function synthHit() {
-  try {
-    const Ctx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    const ac = new Ctx();
-    const o = ac.createOscillator();
-    const g = ac.createGain();
-    o.type = "sine";
-    o.frequency.setValueAtTime(140, ac.currentTime);
-    o.frequency.exponentialRampToValueAtTime(34, ac.currentTime + 0.7);
-    g.gain.setValueAtTime(0.9, ac.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.9);
-    o.connect(g);
-    g.connect(ac.destination);
-    o.start();
-    o.stop(ac.currentTime + 0.95);
-  } catch {
-    /* pas de son, on continue */
-  }
-}
-
-function playSound() {
-  const a = new Audio("/roch-man-intro.mp3");
-  a.volume = 0.9;
-  a.addEventListener("error", synthHit);
-  a.play().catch(synthHit);
-}
-
 export default function EntryLogo() {
   const router = useRouter();
+  const { start } = useSound();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
@@ -152,7 +124,7 @@ group.scale.setScalar(Math.max(fit, 0.2));
       entering = true;
       enterT = performance.now();
       if (hintRef.current) hintRef.current.style.opacity = "0";
-      playSound();
+      start();
       timers.push(
         window.setTimeout(() => {
           if (flashRef.current) flashRef.current.style.opacity = "1";
@@ -195,7 +167,7 @@ group.scale.setScalar(Math.max(fit, 0.2));
       pmrem.dispose();
       renderer.dispose();
     };
-  }, [router]);
+  }, [router, start]);
 
   return (
     <main className="fixed inset-0 bg-white">

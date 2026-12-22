@@ -1,0 +1,13 @@
+import CartButton from "@/components/CartButton";
+import MiniLogo from "@/components/MiniLogo";
+import SoundButton from "@/components/SoundButton";
+
+export default function SiteChrome() {
+  return (
+    <>
+      <MiniLogo />
+      <SoundButton />
+      <CartButton />
+    </>
+  );
+}

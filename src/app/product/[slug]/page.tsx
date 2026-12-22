@@ -3,10 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BuyBox from "@/components/BuyBox";
 import Gallery from "@/components/Gallery";
-import MiniLogo from "@/components/MiniLogo";
 import ProductCard from "@/components/ProductCard";
 import { clean, getProduct, getProducts, money, paragraphs } from "@/lib/woo";
-import CartButton from "@/components/CartButton";
+import SiteChrome from "@/components/SiteChrome";
 
 type Props = { params: Promise<{ slug: string }> };
 // Fabrique toutes les pages produit au déploiement, avec la même liste que la boutique
@@ -44,8 +43,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <main className="min-h-svh bg-[#0a0a0a] text-white">
-      <MiniLogo />
-      <CartButton />
+      <SiteChrome />
 
       <div className="px-[6vw] pb-24 pt-24">
         <Link
