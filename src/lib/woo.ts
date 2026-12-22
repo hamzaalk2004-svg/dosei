@@ -1,4 +1,10 @@
+import snapshot from "@/data/products.json";
+
 const API = "https://www.dosei.ma/wp-json/wc/store/v1/products";
+const HEADERS = {
+  Accept: "application/json",
+  "User-Agent": "Mozilla/5.0 (compatible; DOSEI-redesign-demo)",
+};
 
 export type Product = {
   id: number;
@@ -24,27 +30,48 @@ export type Product = {
   }[];
 };
 
-export async function getProducts(perPage = 24): Promise<Product[]> {
+// Copie des produits faite avec scripts/snapshot.mjs (sert de secours)
+const SNAPSHOT = snapshot as unknown as Product[];
+
+function safeDecode(s: string) {
   try {
-    const res = await fetch(`${API}?per_page=${perPage}`, { next: { revalidate: 300 } });
-    if (!res.ok) return [];
-    return await res.json();
+    return decodeURIComponent(s);
   } catch {
-    return [];
+    return s;
   }
 }
 
-export async function getProduct(slug: string): Promise<Product | null> {
+// Appel à l'API ; en cas d'échec on note le code dans les logs de Vercel
+async function get(url: string): Promise<Product[] | null> {
   try {
-    const res = await fetch(`${API}?slug=${encodeURIComponent(slug)}`, {
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return null;
-    const list: Product[] = await res.json();
-    return list[0] ?? null;
-  } catch {
+    const res = await fetch(url, { headers: HEADERS, next: { revalidate: 300 } });
+    if (!res.ok) {
+      console.error(`[woo] ${res.status} ${url}`);
+      return null;
+    }
+    const data = await res.json();
+    return Array.isArray(data) ? data : null;
+  } catch (e) {
+    console.error(`[woo] échec ${url}`, e);
     return null;
   }
+}
+
+export async function getProducts(perPage = 24): Promise<Product[]> {
+  const live = await get(`${API}?per_page=${perPage}`);
+  if (live && live.length > 0) return live;
+  return SNAPSHOT.slice(0, perPage);
+}
+
+export async function getProduct(slug: string): Promise<Product | null> {
+  const wanted = safeDecode(slug);
+
+  const direct = await get(`${API}?slug=${encodeURIComponent(wanted)}`);
+  if (direct?.[0]) return direct[0];
+
+  // Secours : on le cherche dans la liste complète (en direct, puis dans la copie)
+  const list = await getProducts(100);
+  return list.find((p) => safeDecode(p.slug) === wanted) ?? null;
 }
 
 export function money(value: string, p: Product["prices"]) {
