@@ -42,7 +42,7 @@ export default async function ProductPage({ params }: Props) {
   const text = paragraphs(p.description || p.short_description);
 
   return (
-    <main className="min-h-svh bg-[#0a0a0a] text-white">
+    <main className="min-h-svh overflow-x-clip bg-[#0a0a0a] text-white">
       <SiteChrome />
 
       <div className="px-[6vw] pb-24 pt-24">
@@ -53,9 +53,8 @@ export default async function ProductPage({ params }: Props) {
           ‹ Shop
         </Link>
 
-        <div className="mt-6 grid gap-10 lg:grid-cols-[calc(78svh_*_0.75)_1fr] lg:gap-16">          <Gallery images={images} />
-
-          <div className="lg:sticky lg:top-24 lg:self-start">
+        <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[calc(78svh_*_0.75)_minmax(0,1fr)] lg:gap-16">
+          <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           {p.categories[0] && (
   <Link
     href={`/shop?type=${p.categories[0].slug}#products`}

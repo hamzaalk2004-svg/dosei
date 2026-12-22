@@ -87,13 +87,11 @@ export default function Gallery({ images }: { images: Img[] }) {
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <div className="mx-auto w-full max-w-[min(100%,calc(78svh_*_0.75))] lg:mx-0">
-      <div className="relative">
+<div className="mx-auto w-full min-w-0 max-w-[min(100%,calc(78svh_*_0.75))] lg:mx-0">      <div className="relative">
         <div
           ref={scroller}
           onScroll={onScroll}
-          className="flex snap-x snap-mandatory overflow-x-auto bg-neutral-900 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
+          className="flex w-full snap-x snap-mandatory overflow-x-auto bg-neutral-900 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"        >
           {images.map((img, i) => (
             <Slide key={`${i}-${img.src}`} img={img} eager={i === 0} />
           ))}
