@@ -53,8 +53,9 @@ export default async function ProductPage({ params }: Props) {
           ‹ Shop
         </Link>
 
-        <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[calc(78svh_*_0.75)_minmax(0,1fr)] lg:gap-16">
-          <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+        <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-16">         
+        <Gallery images={images} />
+           <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           {p.categories[0] && (
   <Link
     href={`/shop?type=${p.categories[0].slug}#products`}

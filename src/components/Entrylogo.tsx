@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
 import { useSound } from "@/lib/sound";
@@ -29,6 +29,11 @@ function toShape(pts: [number, number][]) {
   return s;
 }
 
+// Sur iPhone, le gyroscope demande une autorisation
+type MotionEventCtor = typeof DeviceOrientationEvent & {
+  requestPermission?: () => Promise<"granted" | "denied">;
+};
+
 export default function EntryLogo() {
   const router = useRouter();
   const { start } = useSound();
@@ -36,6 +41,8 @@ export default function EntryLogo() {
   const btnRef = useRef<HTMLButtonElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
   const flashRef = useRef<HTMLDivElement>(null);
+  const enableMotion = useRef<() => void>(() => {});
+  const [askMotion, setAskMotion] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -87,8 +94,8 @@ export default function EntryLogo() {
       envMap: envRT.texture,
       envMapIntensity: 1.5,
     });
-    const logo = new THREE.Mesh(geo, mat);
-    const group = new THREE.Group();
+    const logo = new THREE.Mesh(geo, mat); // tourne sur lui-même
+    const group = new THREE.Group(); // reçoit l'inclinaison (souris ou gyroscope)
     group.add(logo);
     scene.add(group);
 
@@ -100,7 +107,7 @@ export default function EntryLogo() {
       camera.updateProjectionMatrix();
       const visH = 2 * 5 * Math.tan(THREE.MathUtils.degToRad(17.5));
       const fit = Math.min(1, (camera.aspect * visH * 0.42) / 2.8, (0.42 * visH) / 2.8);
-group.scale.setScalar(Math.max(fit, 0.2));
+      group.scale.setScalar(Math.max(fit, 0.2));
     };
     window.addEventListener("resize", resize);
     resize();
@@ -118,6 +125,48 @@ group.scale.setScalar(Math.max(fit, 0.2));
     window.addEventListener("pointermove", onMove);
     btn.addEventListener("pointerenter", onEnter);
     btn.addEventListener("pointerleave", onLeave);
+
+    // ===== Gyroscope =====
+    let gyro = false;
+    let gx = 0;
+    let gz = 0;
+    let baseBeta: number | null = null;
+    let baseGamma: number | null = null;
+    const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+
+    const onOrient = (e: DeviceOrientationEvent) => {
+      if (e.beta == null || e.gamma == null) return;
+      if (baseBeta === null || baseGamma === null) {
+        baseBeta = e.beta;
+        baseGamma = e.gamma;
+      }
+      // La position « neutre » suit doucement la façon dont tu tiens ton téléphone
+      baseBeta += (e.beta - baseBeta) * 0.01;
+      baseGamma += (e.gamma - baseGamma) * 0.01;
+      gyro = true;
+      gx = clamp((e.beta - baseBeta) / 30) * 0.7;
+      gz = clamp((e.gamma - baseGamma) / 30) * -0.5;
+    };
+    const listen = () => window.addEventListener("deviceorientation", onOrient);
+
+    const Motion = window.DeviceOrientationEvent as MotionEventCtor | undefined;
+    if (Motion && typeof Motion.requestPermission === "function") {
+      // iPhone : il faut un geste de l'utilisateur
+      setAskMotion(true);
+      enableMotion.current = async () => {
+        try {
+          const res = await Motion.requestPermission!();
+          if (res === "granted") {
+            listen();
+            setAskMotion(false);
+          }
+        } catch {
+          /* refusé : le logo suit juste le doigt */
+        }
+      };
+    } else if (Motion) {
+      listen(); // Android et autres : automatique
+    }
 
     const enter = () => {
       if (entering) return;
@@ -139,14 +188,21 @@ group.scale.setScalar(Math.max(fit, 0.2));
     const frame = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
+      const k = Math.min(dt * 4, 1);
+
       if (!reduce) logo.rotation.y += dt * 0.7;
-      logo.rotation.x += (py * 0.5 - logo.rotation.x) * Math.min(dt * 4, 1);
+
+      const tx = gyro ? gx : py * 0.5;
+      group.rotation.x += (tx - group.rotation.x) * k;
+      group.rotation.z += ((gyro ? gz : 0) - group.rotation.z) * k;
+
       const target = hover ? 1.08 : 1;
       logo.scale.setScalar(logo.scale.x + (target - logo.scale.x) * Math.min(dt * 8, 1));
+
       if (entering && !reduce) {
-        const k = Math.min((now - enterT) / 950, 1);
-        camera.position.z = 5 - 4.75 * k * k * k;
-        logo.rotation.y += dt * 8 * k;
+        const t = Math.min((now - enterT) / 950, 1);
+        camera.position.z = 5 - 4.75 * t * t * t;
+        logo.rotation.y += dt * 8 * t;
       }
       renderer.render(scene, camera);
       raf = requestAnimationFrame(frame);
@@ -158,6 +214,7 @@ group.scale.setScalar(Math.max(fit, 0.2));
       timers.forEach(clearTimeout);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("deviceorientation", onOrient);
       btn.removeEventListener("pointerenter", onEnter);
       btn.removeEventListener("pointerleave", onLeave);
       btn.removeEventListener("click", enter);
@@ -177,12 +234,22 @@ group.scale.setScalar(Math.max(fit, 0.2));
         aria-label="Entrer dans la boutique DOSEI"
         className="absolute left-1/2 top-1/2 aspect-square w-[min(36vmin,240px)] -translate-x-1/2 -translate-y-1/2 cursor-pointer opacity-0 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
       />
+
+      {askMotion && (
+        <button
+          onClick={() => enableMotion.current()}
+          className="font-slogan absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+12vh)] mx-auto w-fit border border-neutral-400 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-600 transition active:bg-black active:text-white"
+        >
+          enable motion
+        </button>
+      )}
+
       <div
-  ref={hintRef}
-  className="pointer-events-none absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+7vh)] text-center text-xs tracking-[0.12em] text-neutral-500 transition-opacity duration-300"
->
-  touch the button
-</div>
+        ref={hintRef}
+        className="pointer-events-none absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+7vh)] text-center text-xs tracking-[0.12em] text-neutral-500 transition-opacity duration-300"
+      >
+        touch the button
+      </div>
       <div
         ref={flashRef}
         className="pointer-events-none absolute inset-0 bg-[#0a0a0a] opacity-0 transition-opacity duration-150"

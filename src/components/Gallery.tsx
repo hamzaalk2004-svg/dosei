@@ -30,18 +30,16 @@ function Slide({ img, eager }: { img: Img; eager: boolean }) {
       data-on={on}
       className="relative aspect-[3/4] w-full shrink-0 snap-center overflow-hidden [--x:50%] [--y:50%] data-[on=true]:cursor-none"
     >
-      {/* Photo : zoom centré sur le curseur */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-{/* eslint-disable-next-line @next/next/no-img-element */}
-<img
-  src={img.src}
-  alt={img.alt}
-  loading={eager ? "eager" : "lazy"}
-  draggable={false}
-  data-on={on}
-  className="h-full w-full select-none object-cover transition-transform duration-300 ease-out [transform-origin:var(--x)_var(--y)] data-[on=true]:scale-[1.5] motion-reduce:transition-none"
-/>
+      <img
+        src={img.src}
+        alt={img.alt}
+        loading={eager ? "eager" : "lazy"}
+        referrerPolicy="no-referrer"
+        draggable={false}
+        data-on={on}
+        className="h-full w-full select-none object-cover transition-transform duration-300 ease-out [transform-origin:var(--x)_var(--y)] data-[on=true]:scale-[1.5] motion-reduce:transition-none"
+      />
 
       {/* Lumière argentée qui suit le curseur */}
       <div
@@ -82,16 +80,18 @@ export default function Gallery({ images }: { images: Img[] }) {
     if (n !== active) setActive(n);
   };
 
-  if (images.length === 0) return <div className="aspect-[3/4] bg-neutral-900" />;
+  if (images.length === 0) return <div className="aspect-[3/4] w-full bg-neutral-900" />;
 
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-<div className="mx-auto w-full min-w-0 max-w-[min(100%,calc(78svh_*_0.75))] lg:mx-0">      <div className="relative">
+    <div className="w-full min-w-0">
+      <div className="relative">
         <div
           ref={scroller}
           onScroll={onScroll}
-          className="flex w-full snap-x snap-mandatory overflow-x-auto bg-neutral-900 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"        >
+          className="flex w-full snap-x snap-mandatory overflow-x-auto bg-neutral-900 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {images.map((img, i) => (
             <Slide key={`${i}-${img.src}`} img={img} eager={i === 0} />
           ))}
@@ -113,7 +113,13 @@ export default function Gallery({ images }: { images: Img[] }) {
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img.src} alt="" loading="lazy" className="h-full w-full object-cover" />
+              <img
+                src={img.src}
+                alt=""
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover"
+              />
             </button>
           ))}
         </div>
