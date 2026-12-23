@@ -24,6 +24,7 @@ function Slide({ img, eager }: { img: Img; eager: boolean }) {
   return (
     <div
       ref={ref}
+      data-own-cursor
       onPointerEnter={enter}
       onPointerMove={move}
       onPointerLeave={() => setOn(false)}

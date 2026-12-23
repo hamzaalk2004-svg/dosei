@@ -37,8 +37,13 @@ export default async function ProductPage({ params }: Props) {
   const sizeAttr =
     p.attributes.find((a) => a.has_variations && /size|taille/i.test(a.name)) ??
     p.attributes.find((a) => a.has_variations);
-  const sizes = (sizeAttr?.terms ?? []).map((t) => t.name);
-
+// On ne garde que les tailles qui existent vraiment (ex. le polo : S à XL)
+const existing = new Set(
+  (p.variations ?? []).flatMap((v) => v.attributes.map((a) => a.value.toLowerCase()))
+);
+const allSizes = sizeAttr?.terms ?? [];
+const sold = allSizes.filter((t) => existing.has(t.slug.toLowerCase()));
+const sizes = (sold.length > 0 ? sold : allSizes).map((t) => t.name);
   const text = paragraphs(p.description || p.short_description);
 
   return (

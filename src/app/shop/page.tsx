@@ -111,7 +111,17 @@ export default async function Shop() {
       {/* ===== PRODUITS ===== */}
       <section id="products" className="px-[6vw] pb-32 pt-[10vh]">
         <h2 className="font-slogan text-silver mb-8 w-fit text-[clamp(2rem,7vw,4.5rem)] font-black uppercase leading-none">
-          Shop
+        <div className="mb-8 flex items-end justify-between gap-4">
+  <h2 className="font-slogan text-silver w-fit text-[clamp(2rem,7vw,4.5rem)] font-black uppercase leading-none">
+    Shop
+  </h2>
+  <Link
+    href="/lookbook"
+    className="font-slogan shrink-0 text-xs uppercase tracking-[0.2em] text-neutral-400 transition hover:text-white"
+  >
+    Lookbook ›
+  </Link>
+</div>
         </h2>
 
         {products.length === 0 ? (

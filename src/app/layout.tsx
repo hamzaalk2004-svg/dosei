@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import CartDrawer from "@/components/CartDrawer";
+import Cursor from "@/components/Cursor";
+import PageTransition from "@/components/PageTransition";
 import { CartProvider } from "@/lib/cart";
 import { SoundProvider } from "@/lib/sound";
 import "./globals.css";
@@ -27,6 +29,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <CartDrawer />
           </SoundProvider>
         </CartProvider>
+        <PageTransition />
+        <Cursor />
       </body>
     </html>
   );

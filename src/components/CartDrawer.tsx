@@ -1,15 +1,23 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart";
+import { WHATSAPP } from "@/lib/config";
 
-// À remplacer : numéro WhatsApp qui reçoit les commandes (sans +, sans espaces)
-const WHATSAPP = "212771733572";
+
 
 export default function CartDrawer() {
   const { items, isOpen, close, setQty, remove, total, currency } = useCart();
-
+  const pathname = usePathname();
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    if (lastPath.current !== pathname) {
+      lastPath.current = pathname;
+      close();
+    }
+  }, [pathname, close]);
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {

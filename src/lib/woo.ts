@@ -28,6 +28,7 @@ export type Product = {
     has_variations: boolean;
     terms: { id: number; name: string; slug: string }[] | null;
   }[];
+  variations?: { id: number; attributes: { name: string; value: string }[] }[];
 };
 
 // Copie des produits faite avec scripts/snapshot.mjs (sert de secours)

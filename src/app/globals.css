@@ -115,3 +115,12 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .eq-bar { animation: none; }
 }
+/* Curseur personnalisé (ajouté par Cursor.tsx uniquement avec une souris) */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text !important;
+}
