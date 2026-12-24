@@ -7,15 +7,16 @@ export default function ProductCard({ p, index = 0 }: { p: Product; index?: numb
   const [first, second] = p.images;
 
   return (
-    <Reveal delay={(index % 4) * 90}>
-      <Link href={`/product/${p.slug}`} className="group block">
+    <Reveal delay={(index % 4) * 90} className="min-w-0">
+      <Link href={`/product/${p.slug}`} className="group block min-w-0">
         <div className="relative aspect-[3/4] overflow-hidden bg-neutral-900">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={first?.src}
             alt={clean(first?.alt || p.name)}
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 h-full w-full object-cover grayscale transition duration-500 [@media(hover:none)]:grayscale-0 group-hover:scale-105 group-hover:grayscale-0"
           />
           {second && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -23,6 +24,7 @@ export default function ProductCard({ p, index = 0 }: { p: Product; index?: numb
               src={second.src}
               alt=""
               loading="lazy"
+              referrerPolicy="no-referrer"
               className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
             />
           )}
@@ -33,19 +35,18 @@ export default function ProductCard({ p, index = 0 }: { p: Product; index?: numb
           )}
           {!p.is_in_stock && (
             <span className="font-anton absolute inset-x-0 bottom-0 bg-black/70 py-2 text-center text-sm uppercase text-neutral-400">
-              Épuisé
+              Sold out
             </span>
           )}
         </div>
-        <div className="mt-3 flex items-baseline justify-between gap-3">
-          <b className="font-anton text-base uppercase tracking-wide md:text-lg">
+
+        <div className="mt-3 flex min-w-0 flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-3">
+          <b className="font-anton min-w-0 break-words text-sm uppercase leading-tight tracking-wide md:text-lg">
             {clean(p.name)}
           </b>
-          <span className="shrink-0 text-sm">
-            {onSale && (
-              <s className="mr-2 text-neutral-600">{money(p.prices.regular_price, p.prices)}</s>
-            )}
-            {money(p.prices.price, p.prices)}
+          <span className="flex shrink-0 flex-wrap items-baseline gap-x-2 text-sm text-neutral-300">
+            {onSale && <s className="text-neutral-500">{money(p.prices.regular_price, p.prices)}</s>}
+            <span>{money(p.prices.price, p.prices)}</span>
           </span>
         </div>
       </Link>

@@ -106,7 +106,7 @@ export default function MiniLogo() {
   return (
     <Link
       href="/shop"
-      aria-label="DOSEI – retour à l'accueil"
+      aria-label="DOSEI – back to the shop"
       onPointerEnter={() => (hoverRef.current = true)}
       onPointerLeave={() => (hoverRef.current = false)}
       className="fixed left-3 top-[calc(env(safe-area-inset-top,0px)+8px)] z-50 block cursor-pointer transition-transform duration-200 hover:scale-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"

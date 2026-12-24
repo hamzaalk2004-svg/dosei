@@ -231,7 +231,7 @@ export default function EntryLogo() {
       <canvas ref={canvasRef} aria-hidden="true" className="block h-full w-full" />
       <button
         ref={btnRef}
-        aria-label="Entrer dans la boutique DOSEI"
+        aria-label="Enter the DOSEI shop"
         className="absolute left-1/2 top-1/2 aspect-square w-[min(36vmin,240px)] -translate-x-1/2 -translate-y-1/2 cursor-pointer opacity-0 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
       />
 

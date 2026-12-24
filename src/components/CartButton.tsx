@@ -8,7 +8,7 @@ export default function CartButton() {
   return (
     <button
       onClick={open}
-      aria-label={`Panier, ${count} article${count > 1 ? "s" : ""}`}
+      aria-label={`Cart, ${count} item${count !== 1 ? "s" : ""}`}
       className="fixed right-3 top-[calc(env(safe-area-inset-top,0px)+8px)] z-50 flex h-11 w-11 items-center justify-center rounded-full border border-neutral-700 bg-black/40 backdrop-blur transition hover:border-white md:h-12 md:w-12"
     >
       <svg

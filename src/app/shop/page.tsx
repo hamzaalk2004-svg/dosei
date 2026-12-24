@@ -45,7 +45,7 @@ export default async function Shop() {
 
         <a
           href="#products"
-          aria-label="Voir les produits"
+          aria-label="See the products"
           className="rise mt-8 flex flex-col items-center gap-3 self-center"
           style={{ animationDelay: "1.2s" }}
         >
@@ -71,7 +71,7 @@ export default async function Shop() {
           <h2 className="font-slogan text-silver mb-8 w-fit text-[clamp(2rem,7vw,4.5rem)] font-black uppercase leading-none">
             Capsules
           </h2>
-          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {capsules.map((c) => (
               <Link
                 key={c.slug}
@@ -95,7 +95,7 @@ export default async function Shop() {
                   }}
                 />
                 <div className="absolute inset-x-0 bottom-0 p-4">
-                  <p className="font-slogan text-silver w-fit text-3xl font-black uppercase leading-none">
+                  <p className="font-slogan text-silver w-fit text-xl font-black uppercase leading-none md:text-3xl">
                     {c.title}
                   </p>
                   <p className="font-slogan mt-2 text-xs uppercase tracking-[0.2em] text-neutral-400">
@@ -125,7 +125,7 @@ export default async function Shop() {
         </h2>
 
         {products.length === 0 ? (
-          <p className="text-neutral-500">Les produits ne se chargent pas pour le moment.</p>
+          <p className="text-neutral-500">Products are not loading right now.</p>
         ) : (
           <Suspense fallback={null}>
             <ProductGrid products={products} />

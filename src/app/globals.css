@@ -124,3 +124,18 @@ html.has-cursor input,
 html.has-cursor textarea {
   cursor: text !important;
 }
+/* Confort tactile */
+a,
+button,
+select,
+label {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+/* Empêche toute page de s'élargir à cause d'un élément trop large */
+main {
+  overflow-x: clip;
+}

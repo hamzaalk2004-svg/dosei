@@ -8,10 +8,10 @@ import { clean, type Product } from "@/lib/woo";
 const HIDE = ["uncategorized"];
 
 const SORTS = [
-  { value: "default", label: "Nouveautés" },
-  { value: "price-asc", label: "Prix croissant" },
-  { value: "price-desc", label: "Prix décroissant" },
-  { value: "stock", label: "Disponibles d'abord" },
+  { value: "default", label: "Newest" },
+  { value: "price-asc", label: "Price: low to high" },
+  { value: "price-desc", label: "Price: high to low" },
+  { value: "stock", label: "In stock first" },
 ];
 
 // Recherche sans tenir compte des accents ni des majuscules
@@ -72,7 +72,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
   }, [products, current, query, sort]);
 
   const chip = (active: boolean) =>
-    `font-slogan shrink-0 border px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] transition ${
+    `font-slogan shrink-0 border px-4 py-3 text-xs font-bold uppercase tracking-[0.15em] transition ${
       active
         ? "border-white bg-white text-black"
         : "border-neutral-700 text-neutral-400 hover:border-white hover:text-white"
@@ -86,7 +86,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
           aria-pressed={current === "all"}
           className={chip(current === "all")}
         >
-          Tous <span className="ml-1 opacity-60">{products.length}</span>
+          All <span className="ml-1 opacity-60">{products.length}</span>
         </button>
         {types.map((t) => (
           <button
@@ -105,15 +105,15 @@ export default function ProductGrid({ products }: { products: Product[] }) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Rechercher"
-          aria-label="Rechercher un produit"
-          className="min-w-0 flex-1 border-b border-neutral-700 bg-transparent py-2 text-sm text-white outline-none transition placeholder:text-neutral-600 focus:border-white"
+          placeholder="Search"
+          aria-label="Search products"
+          className="min-w-0 flex-1 border-b border-neutral-700 bg-transparent py-3 text-base text-white md:text-sm outline-none transition placeholder:text-neutral-600 focus:border-white"
         />
         <select
           value={sort}
           onChange={(e) => update({ sort: e.target.value })}
-          aria-label="Trier les produits"
-          className="font-slogan shrink-0 border border-neutral-700 bg-transparent px-3 py-2 text-xs font-bold uppercase tracking-[0.1em] text-neutral-300 outline-none transition hover:border-white focus:border-white"
+          aria-label="Sort products"
+          className="font-slogan shrink-0 border border-neutral-700 bg-transparent max-w-[48%] px-3 py-3 text-base font-bold md:text-xs uppercase tracking-[0.1em] text-neutral-300 outline-none transition hover:border-white focus:border-white"
         >
           {SORTS.map((s) => (
             <option key={s.value} value={s.value} className="bg-black">
@@ -135,7 +135,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
       </div>
 
       {shown.length === 0 && (
-        <p className="text-neutral-500">Aucune pièce ne correspond pour le moment.</p>
+        <p className="text-neutral-500">No pieces match your search.</p>
       )}
     </div>
   );

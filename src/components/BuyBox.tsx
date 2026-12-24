@@ -51,10 +51,10 @@ export default function BuyBox({
   };
 
   const notifyHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
-    `Bonjour, prévenez-moi quand « ${item.name} »${size ? ` (taille ${size})` : ""} sera de nouveau disponible.`
+    `Hello, please let me know when "${item.name}"${size ? ` (size ${size})` : ""} is back in stock.`
   )}`;
 
-  const label = needSize ? "Choisis une taille" : "Ajouter au panier";
+  const label = needSize ? "Choose a size" : "Add to cart";
 
   const btn = `font-slogan px-6 py-4 text-center text-sm font-black uppercase tracking-[0.15em] transition ${
     needSize ? "bg-neutral-800 text-neutral-400" : "bg-white text-black hover:bg-neutral-300"
@@ -66,7 +66,7 @@ export default function BuyBox({
     <div className="mt-8">
       {!inStock && (
         <p className="font-slogan mb-4 text-xs uppercase tracking-[0.2em] text-neutral-500">
-          Épuisé pour le moment
+          Sold out for now
         </p>
       )}
 
@@ -76,7 +76,7 @@ export default function BuyBox({
           className={`transition ${nudge ? "ring-1 ring-white ring-offset-8 ring-offset-[#0a0a0a]" : ""}`}
         >
           <p className="font-slogan mb-3 text-xs uppercase tracking-[0.2em] text-neutral-500">
-            Taille{size ? ` — ${size}` : ""}
+            Size{size ? ` — ${size}` : ""}
           </p>
           <div className="flex flex-wrap gap-2">
             {sizes.map((s) => (
@@ -84,7 +84,7 @@ export default function BuyBox({
                 key={s}
                 onClick={() => setSize(s)}
                 aria-pressed={size === s}
-                className={`font-slogan min-w-12 border px-3 py-2 text-sm font-bold uppercase transition ${
+                className={`font-slogan min-w-12 border px-4 py-3 text-sm font-bold uppercase transition ${
                   size === s
                     ? "border-white bg-white text-black"
                     : "border-neutral-700 text-neutral-300 hover:border-white"
@@ -109,7 +109,7 @@ export default function BuyBox({
           rel="noopener noreferrer"
           className={`${notifyBtn} mt-6 hidden w-full lg:block`}
         >
-          Me prévenir quand c’est de retour
+          Notify me when it’s back
         </a>
       )}
 
@@ -119,7 +119,7 @@ export default function BuyBox({
         rel="noopener noreferrer"
         className="font-slogan mt-4 inline-block text-xs uppercase tracking-[0.15em] text-neutral-600 transition hover:text-white"
       >
-        Voir sur dosei.ma ↗
+        View on dosei.ma ↗
       </a>
 
       {/* Barre collée en bas (téléphone) */}
@@ -136,7 +136,7 @@ export default function BuyBox({
             rel="noopener noreferrer"
             className={`${notifyBtn} flex-1 py-3`}
           >
-            Me prévenir
+            Notify me
           </a>
         )}
       </div>

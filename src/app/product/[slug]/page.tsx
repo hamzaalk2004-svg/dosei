@@ -108,7 +108,7 @@ const sizes = (sold.length > 0 ? sold : allSizes).map((t) => t.name);
         {related.length > 0 && (
           <section className="mt-24">
             <h2 className="font-slogan text-silver mb-8 w-fit text-[clamp(1.6rem,5vw,3rem)] font-black uppercase leading-none">
-              Autres pièces
+            More pieces
             </h2>
             <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-4">
               {related.map((r, i) => (

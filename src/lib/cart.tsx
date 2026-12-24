@@ -25,6 +25,7 @@ type Ctx = {
   add: (item: NewItem) => void;
   setQty: (key: string, qty: number) => void;
   remove: (key: string) => void;
+  clear: () => void;
   open: () => void;
   close: () => void;
 };
@@ -89,6 +90,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       add,
       setQty,
       remove,
+      clear: () => setItems([]),
       open: () => setOpen(true),
       close: () => setOpen(false),
     }),

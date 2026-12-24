@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={`${anthemia.variable} antialiased`}>
         <CartProvider>
           <SoundProvider>

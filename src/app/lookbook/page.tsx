@@ -36,7 +36,7 @@ export default async function Lookbook() {
             book
           </h1>
           <p className="font-slogan mt-4 text-xs uppercase tracking-[0.2em] text-neutral-500">
-            {shots.length} pièces — fais défiler
+            {shots.length} pieces — keep scrolling
           </p>
         </div>
 

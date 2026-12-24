@@ -2,35 +2,34 @@ import Link from "next/link";
 import SiteChrome from "@/components/SiteChrome";
 
 export const metadata = {
-  title: "DOSEI – nouvelle boutique",
+  title: "DOSEI – new shop",
   robots: { index: false, follow: false },
 };
 
-// À REMPLIR après avoir mesuré les deux sites sur pagespeed.web.dev (onglet Mobile)
+// TO FILL IN after measuring both sites on pagespeed.web.dev (Mobile tab)
 const METRICS = [
-  { label: "Score de performance (mobile)", before: "82", after: "—" },
-  { label: "Affichage du contenu principal (LCP)", before: "1.7 s", after: "—" },
-  { label: "Décalages de mise en page (CLS)", before: "0.01", after: "—" },
+  { label: "Performance score (mobile)", before: "—", after: "—" },
+  { label: "Largest Contentful Paint (LCP)", before: "—", after: "—" },
+  { label: "Layout shifts (CLS)", before: "—", after: "—" },
 ];
 
 const NEW = [
-  "Entrée en 3D : le logo, le son, puis la boutique",
-  "Slogan en plein écran, boutique en noir, blanc et gris",
-  "Tri par type, recherche, tri par prix",
-  "Pages par capsule : Casablanca, ASH, MK-ULTRA, D.K.E.K, KEEPHUSH, Merch",
-  "Page par produit : galerie à swiper, zoom au survol, tailles réellement vendues",
-  "Panier qui se garde, barre d’achat collée en bas sur téléphone",
-  "Commande par WhatsApp, message déjà rédigé",
-  "Alerte « me prévenir » sur les produits épuisés",
-  "Lookbook en défilement horizontal",
-  "Transitions entre les pages et curseur aux couleurs de la marque",
+  "3D entrance: the logo, the sound, then the shop",
+  "Full-screen slogan, shop in black, white and grey",
+  "Filter by type, search, sort by price",
+  "One page per capsule: Casablanca, ASH, MK-ULTRA, D.K.E.K, KEEPHUSH, Merch",
+  "One page per product: swipeable gallery, hover zoom, sizes that are actually sold",
+  "Cart that remembers its content, buy bar pinned to the bottom on mobile",
+  "Ordering through WhatsApp, with the message already written",
+  "“Notify me” alert on sold-out products",
+  "Lookbook with horizontal scrolling",
+  "Page transitions and the brand’s logo as the cursor",
 ];
 
 const TODO = [
-  "Paiement en ligne : à brancher sur le paiement actuel de dosei.ma, avec l’accès à leur boutique",
-  "Stocks et prix en direct : une liaison autorisée avec leur boutique",
-  "Son d’entrée : accord des artistes ou du label pour la mise en ligne",
-  "Guide des tailles : reprise du guide officiel",
+  "Online payment: to connect to dosei.ma’s current payment, with access to their store",
+  "Live stock and prices: an authorised connection with their store",
+  "Entry sound: approval from the artists or the label before going live",
 ];
 
 export default function Pitch() {
@@ -40,26 +39,26 @@ export default function Pitch() {
 
       <div className="mx-auto max-w-5xl px-[6vw] pb-32 pt-28">
         <p className="font-slogan text-xs uppercase tracking-[0.25em] text-neutral-500">
-          Proposition
+          Proposal
         </p>
         <h1 className="font-slogan text-silver mt-3 w-fit text-[clamp(2.6rem,10vw,7rem)] font-black uppercase leading-[0.88] tracking-[-0.03em]">
-          Nouvelle boutique DOSEI
+          New DOSEI shop
         </h1>
         <p className="mt-6 max-w-xl text-neutral-400">
-          Une boutique pensée pour le téléphone, là où se font les achats depuis Instagram et
-          TikTok, avec l’univers de la marque dès la première seconde.
+          A shop designed for the phone, where purchases from Instagram and TikTok happen, with
+          the brand’s universe from the very first second.
         </p>
         <Link
           href="/"
           className="font-slogan mt-8 inline-block bg-white px-6 py-4 text-sm font-black uppercase tracking-[0.15em] text-black transition hover:bg-neutral-300"
         >
-          Voir le site
+          View the site
         </Link>
 
-        {/* Ce qui est nouveau */}
+        {/* What's new */}
         <section className="mt-24">
           <h2 className="font-slogan text-silver w-fit text-[clamp(1.6rem,5vw,3rem)] font-black uppercase leading-none">
-            Ce qui change
+            What changes
           </h2>
           <ul className="mt-8 grid gap-px bg-neutral-800 md:grid-cols-2">
             {NEW.map((t) => (
@@ -70,21 +69,21 @@ export default function Pitch() {
           </ul>
         </section>
 
-        {/* Mesures */}
+        {/* Measurements */}
         <section className="mt-24">
           <h2 className="font-slogan text-silver w-fit text-[clamp(1.6rem,5vw,3rem)] font-black uppercase leading-none">
-            Avant / après
+            Before / after
           </h2>
           <p className="mt-3 text-sm text-neutral-500">
-            Mesures faites avec PageSpeed Insights (Google), sur mobile.
+            Measured with PageSpeed Insights (Google), on mobile.
           </p>
           <div className="mt-8 overflow-x-auto">
             <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
               <thead>
                 <tr className="font-slogan border-b border-neutral-800 text-xs uppercase tracking-[0.15em] text-neutral-500">
-                  <th className="py-3 pr-4 font-bold">Mesure</th>
-                  <th className="py-3 pr-4 font-bold">Site actuel</th>
-                  <th className="py-3 font-bold">Nouveau site</th>
+                  <th className="py-3 pr-4 font-bold">Metric</th>
+                  <th className="py-3 pr-4 font-bold">Current site</th>
+                  <th className="py-3 font-bold">New site</th>
                 </tr>
               </thead>
               <tbody>
@@ -100,14 +99,17 @@ export default function Pitch() {
           </div>
         </section>
 
-        {/* Honnêteté */}
+        {/* Honesty */}
         <section className="mt-24">
           <h2 className="font-slogan text-silver w-fit text-[clamp(1.6rem,5vw,3rem)] font-black uppercase leading-none">
-            Ce qui reste à brancher
+            What’s left to connect
           </h2>
           <ul className="mt-8 space-y-3">
             {TODO.map((t) => (
-              <li key={t} className="flex gap-4 border-b border-neutral-900 pb-3 text-sm text-neutral-400">
+              <li
+                key={t}
+                className="flex gap-4 border-b border-neutral-900 pb-3 text-sm text-neutral-400"
+              >
                 <span className="text-neutral-600">—</span>
                 {t}
               </li>
