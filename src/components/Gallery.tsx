@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-type Img = { src: string; alt: string };
+type Img = { src: string; thumbnail?: string; srcset?: string; alt: string };
 
 function Slide({ img, eager }: { img: Img; eager: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,7 +33,9 @@ function Slide({ img, eager }: { img: Img; eager: boolean }) {
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={img.src}
+        src={img.thumbnail ?? img.src}
+        srcSet={img.srcset || undefined}
+sizes="(min-width: 1024px) 45rem, 100vw"
         alt={img.alt}
         loading={eager ? "eager" : "lazy"}
         referrerPolicy="no-referrer"

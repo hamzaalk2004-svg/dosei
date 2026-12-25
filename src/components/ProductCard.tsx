@@ -2,6 +2,9 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { clean, money, type Product } from "@/lib/woo";
 
+// Taille réelle de la carte selon l'écran : le navigateur choisit la bonne photo
+const SIZES = "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw";
+
 export default function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
   const onSale = p.prices.regular_price !== p.prices.price;
   const [first, second] = p.images;
@@ -13,6 +16,8 @@ export default function ProductCard({ p, index = 0 }: { p: Product; index?: numb
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={first?.src}
+            srcSet={first?.srcset || undefined}
+            sizes={SIZES}
             alt={clean(first?.alt || p.name)}
             loading="lazy"
             referrerPolicy="no-referrer"
@@ -22,6 +27,8 @@ export default function ProductCard({ p, index = 0 }: { p: Product; index?: numb
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={second.src}
+              srcSet={second.srcset || undefined}
+              sizes={SIZES}
               alt=""
               loading="lazy"
               referrerPolicy="no-referrer"

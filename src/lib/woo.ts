@@ -13,7 +13,14 @@ export type Product = {
   permalink: string;
   short_description: string;
   description: string;
-  images: { id: number; src: string; alt: string }[];
+  images: {
+    id: number;
+    src: string;
+    thumbnail?: string;
+    srcset?: string;
+    sizes?: string;
+    alt: string;
+  }[];
   prices: {
     price: string;
     regular_price: string;

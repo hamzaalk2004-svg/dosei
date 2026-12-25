@@ -90,8 +90,8 @@ const sizes = (sold.length > 0 ? sold : allSizes).map((t) => t.name);
     id: p.id,
     slug: p.slug,
     name: clean(p.name),
-    image: p.images[0]?.src ?? "",
-    price: Number(p.prices.price) / 10 ** p.prices.currency_minor_unit,
+    image: p.images[0]?.thumbnail ?? p.images[0]?.src ?? "",
+        price: Number(p.prices.price) / 10 ** p.prices.currency_minor_unit,
     currency: p.prices.currency_suffix?.trim() || p.prices.currency_code,
   }}
 />

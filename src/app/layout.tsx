@@ -3,6 +3,7 @@ import { Montserrat } from "next/font/google";
 import CartDrawer from "@/components/CartDrawer";
 import Cursor from "@/components/Cursor";
 import PageTransition from "@/components/PageTransition";
+import SiteFooter from "@/components/SiteFooter";
 import { CartProvider } from "@/lib/cart";
 import { SoundProvider } from "@/lib/sound";
 import "./globals.css";
@@ -15,8 +16,17 @@ const anthemia = Montserrat({
 });
 
 export const metadata: Metadata = {
+  // À changer quand le site aura sa vraie adresse
+  metadataBase: new URL("https://dosei.vercel.app"),
   title: "DOSEI",
   description: "DOSEI – generating electricity from asphalt",
+  openGraph: {
+    type: "website",
+    siteName: "DOSEI",
+    title: "DOSEI",
+    description: "DOSEI – generating electricity from asphalt",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -26,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CartProvider>
           <SoundProvider>
             {children}
+            <SiteFooter />
             <CartDrawer />
           </SoundProvider>
         </CartProvider>

@@ -50,6 +50,8 @@ export default async function Lookbook() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={img.src}
+                srcSet={img.srcset || undefined}
+sizes="(min-width: 768px) 28rem, 70vw"
                 alt={clean(img.alt || p.name)}
                 loading={i < 3 ? "eager" : "lazy"}
                 referrerPolicy="no-referrer"
